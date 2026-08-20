@@ -1,0 +1,63 @@
+{
+  "alert_rules": [
+    {
+      "id": 1,
+      "name": "Alerte - Mail important client",
+      "enabled": true,
+      "conditions": {
+        "from": ["client@entreprise.com", "support@entreprise.com"],
+        "subject_keywords": ["urgent", "important", "paiement"],
+        "body_keywords": ["facture", "contrat"]
+      },
+      "actions": {
+        "notify": true,
+        "mark_as_important": true,
+        "forward_to": ["equipe@mon-entreprise.com"],
+        "log": true
+      },
+      "notification": {
+        "method": "console",
+        "message": "⚠️ Mail important reçu de {sender} : {subject}"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Alerte - Spam suspect",
+      "enabled": true,
+      "conditions": {
+        "from": [],
+        "subject_keywords": ["viagra", "gagnant", "lottery"],
+        "body_keywords": ["cliquez ici", "offre limitée"]
+      },
+      "actions": {
+        "notify": true,
+        "mark_as_spam": true,
+        "delete": false,
+        "log": true
+      },
+      "notification": {
+        "method": "console",
+        "message": "🚨 Mail suspect détecté de {sender} : {subject}"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Alerte - Newsletter",
+      "enabled": false,
+      "conditions": {
+        "from": ["newsletter@service.com"],
+        "subject_keywords": ["newsletter", "actualités"],
+        "body_keywords": []
+      },
+      "actions": {
+        "notify": false,
+        "mark_as_read": true,
+        "log": true
+      },
+      "notification": {
+        "method": "none",
+        "message": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"timestamp": "2026-08-20T15:25:47.332611", "rule_id": 1, "rule_name": "Alerte - Mail important client", "mail": {"sender": "client@entreprise.com", "subject": "Paiement urgent - Facture #1234", "body": "Bonjour, veuillez trouver ci-joint la facture pour paiement immédiat.", "recipients": [], "received_at": "2026-08-20T15:25:47.332539"}}
